@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Tutor</title>
+<style>
+:root{color-scheme:light dark}body{font:17px/1.55 Georgia,serif;max-width:40rem;margin:auto;padding:1rem}
+input,button{font:inherit;padding:.5rem}#q{width:100%;box-sizing:border-box}
+#log p{white-space:pre-wrap}.you{font-weight:bold;border-top:1px solid #8886;padding-top:1rem}
+img{max-width:100%}small{opacity:.75}
+</style>
+<h1>AI Tutor</h1>
+<p><input type="file" id="pdf" accept=".pdf"> <button id="up">Upload chapter</button></p>
+<p id="status" role="status">Upload a chapter PDF to begin.</p>
+<div id="log" aria-live="polite"></div>
+<p><input id="q" maxlength="499" placeholder="Ask about the chapter" aria-label="Question"></p>
+<button id="send" disabled>Send</button>
+<script>
+const $=id=>document.getElementById(id);let topicId;
+function add(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;$('log').append(e);return e}
+async function call(url,options){
+  const r=await fetch(url,options).catch(()=>{throw Error('The server is not reachable.')});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Check your input and try again.');
+  return d}
+async function busy(button,message,work){
+  button.disabled=true;$('status').textContent=message;
+  try{await work();$('status').textContent='Ready.'}catch(e){$('status').textContent=e.message}
+  button.disabled=false;$('send').disabled=!topicId}
+$('up').onclick=()=>{const f=$('pdf').files[0];if(!f)return;
+  busy($('up'),'Reading the chapter...',async()=>{const body=new FormData();body.append('file',f);
+    topicId=(await call('/upload',{method:'POST',body})).topicId;$('log').replaceChildren()})};
+function ask(){const question=$('q').value.trim();if(!question||$('send').disabled)return;
+  busy($('send'),'Thinking... the first reply can take 30 seconds or more.',async()=>{
+    const d=await call('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topicId,question})});
+    add('p',question,'you');add('p',d.answer);
+    if(d.image){const i=add('img','');i.src='/img/'+encodeURIComponent(d.image.file);i.alt=d.image.title}
+    if(d.sources.length)add('small',d.sources.map(s=>'p.'+s.pages.join(',')+' '+s.section).join('; '));
+    $('q').value=''})}
+$('send').onclick=ask;$('q').onkeydown=e=>{if(e.key==='Enter')ask()};
+</script></html>

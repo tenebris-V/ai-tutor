@@ -1,0 +1,9 @@
+.venv/
+data/
+.env
+__pycache__/
+*.pdf
+image_results.txt
+chunks80.txt
+chunks250.txt
+.DS_Store

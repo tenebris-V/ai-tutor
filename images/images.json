@@ -1,0 +1,61 @@
+[
+ {
+  "id": "tuning-fork-wave",
+  "file": "CompressionAndRefraction.png",
+  "title": "Compression and rarefaction from a tuning fork",
+  "keywords": [
+   "compression",
+   "rarefaction",
+   "tuning fork",
+   "propagation"
+  ],
+  "description": "A vibrating tuning fork sends out a wave with compressions and rarefactions that travels away from the fork."
+ },
+ {
+  "id": "reflection",
+  "file": "ReflectionOfSound.png",
+  "title": "Reflection of sound experiment",
+  "keywords": [
+   "reflection",
+   "echo",
+   "incidence",
+   "plywood"
+  ],
+  "description": "Sound from a stopwatch travels through a cardboard tube, reflects off hard plywood and reaches a listener through a second tube; the angle of incidence and angle of reflection are marked."
+ },
+ {
+  "id": "rubber-band",
+  "file": "VibrationOfRubberBand__1_.png",
+  "title": "Vibration of a stretched rubber band",
+  "keywords": [
+   "rubber band",
+   "plucked",
+   "plucking"
+  ],
+  "description": "A hand plucks a stretched rubber band, which vibrates back and forth and produces sound."
+ },
+ {
+  "id": "instruments",
+  "file": "MusicalInstrumentsVibrationChart.png",
+  "title": "Musical instruments vibration chart",
+  "keywords": [
+   "sitar",
+   "flute",
+   "drum",
+   "membrane",
+   "strings",
+   "instrument"
+  ],
+  "description": "A sitar makes sound with vibrating strings, a flute with vibrating air and a drum with a vibrating membrane."
+ },
+ {
+  "id": "school-bell",
+  "file": "SchoolBellVibration.png",
+  "title": "School bell vibration",
+  "keywords": [
+   "bell",
+   "hammer"
+  ],
+  "description": "A hammer strikes a school bell, the bell vibrates and sound waves spread out around it."
+ }
+]
