@@ -15,7 +15,7 @@ RETRIES = env("RETRIES", 3)
 # Chosen by the student
 CHAT_MODEL = env("CHAT_MODEL", "llama3.2:3b")
 # SUGGESTED, not fixed by the guide. Calibrate the two scores on your own data.
-SIM_THRESHOLD = env("SIM_THRESHOLD", 0.64)  # calibrated on my 11 questions, provisional
+SIM_THRESHOLD = env("SIM_THRESHOLD", 0.64)  # calibrated on 20 questions, provisional
 IMG_MIN_SIM = env("IMG_MIN_SIM", 0.69)
 MAX_PDF_MB = env("MAX_PDF_MB", 20)
 MAX_QUESTION = env("MAX_QUESTION", 499)     # guide: 500 or more is rejected

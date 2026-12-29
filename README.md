@@ -12,8 +12,8 @@ Needs Python 3.10+ and Ollama.
 
 Open http://localhost:8000. Tests (fake model, no Ollama needed): `python -m pytest`
 
-## Add the images (required for pictures)
-Copy the diagrams into `images/`, then fill `images/images.json`, describing what you SEE:
+## Images
+The diagrams are in `images/`. To add one, describe what you see in `images/images.json`:
 
     [{"id": "echo", "file": "ReflectionOfSound.png", "title": "...",
       "keywords": ["..."], "description": "..."}]
